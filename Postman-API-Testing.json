@@ -1,0 +1,1819 @@
+{
+     "info": {
+          "_postman_id": "88a0bb9d-9e7d-4a99-b707-e6e5170f1448",
+          "name": "MVC-Architecture API Collection",
+          "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+          "_exporter_id": "47287612",
+          "description": "API collection for the MVC-Architecture backend. Set the server variable to a reachable API base URL ending in /api/v1, then replace sample resource IDs and credentials with values for your own test account. Authenticated endpoints require logging in first."
+     },
+     "item": [
+          {
+               "name": "Users & Authentication",
+               "item": [
+                    {
+                         "name": "Register User",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "fullname",
+                                             "value": "{{testFullname}}",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "email",
+                                             "value": "{{testEmail}}",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "password",
+                                             "value": "{{testPassword}}",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "username",
+                                             "value": "{{testUsername}}",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "avatar",
+                                             "type": "file"
+                                        },
+                                        {
+                                             "key": "coverImage",
+                                             "type": "file",
+                                             "disabled": true
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/register",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "register"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User is registered successfully', function () {",
+                                             "    pm.response.to.have.status(201);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data).to.have.property('username');",
+                                             "    pm.expect(responseBody.data).to.have.property('email');",
+                                             "    pm.expect(responseBody.data).to.have.property('avatar');",
+                                             "    pm.expect(responseBody.data).not.to.have.property('password');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Change Password",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\n    \"oldPassword\": \"{{testPassword}}\",\n    \"newPassword\": \"{{newPassword}}\",\n    \"confirmPassword\": \"{{newPassword}}\"\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/change-password",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "change-password"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Password is changed successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Log In",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\n    \"username\": \"{{testUsername}}\",\n    \"email\": \"{{testEmail}}\",\n    \"password\": \"{{testPassword}}\"\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/login",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "login"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User is logged in successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.user).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data.accessToken).to.be.a('string').and.not.empty;",
+                                             "    pm.expect(responseBody.data.refreshToken).to.be.a('string').and.not.empty;",
+                                             "    pm.expect(responseBody.data.user).not.to.have.property('password');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Account Details",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\n    \"fullname\": \"{{testFullname}}\",\n    \"email\": \"{{testEmail}}\"\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/update-account",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "update-account"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User account is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.fullname).to.eql(pm.collectionVariables.get('testFullname'));",
+                                             "    pm.expect(responseBody.data.email).to.eql(pm.collectionVariables.get('testEmail'));",
+                                             "    pm.expect(responseBody.data).not.to.have.property('password');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Profile Avatar",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "avatar",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/update-avatar",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "update-avatar"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User avatar is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.avatar).to.be.a('string').and.not.empty;",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Cover Image",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "coverImage",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/update-cover-image",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "update-cover-image"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User cover image is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.coverImage).to.be.a('string').and.not.empty;",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Log Out",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/users/logout",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "logout"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User is logged out successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Get Current User",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/users/current-user",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "current-user"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Current user is fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data).to.have.property('username');",
+                                             "    pm.expect(responseBody.data).not.to.have.property('password');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Get Channel Profile",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/users/channel/{{channelUsername}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "users",
+                                        "channel",
+                                        "{{channelUsername}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User channel profile is fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.username).to.eql('umeriqbal');",
+                                             "    pm.expect(responseBody.data.subscribersCount).to.be.a('number');",
+                                             "    pm.expect(responseBody.data.subscribedToCount).to.be.a('number');",
+                                             "    pm.expect(responseBody.data.isSubscribed).to.be.a('boolean');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Refresh Access Token",
+                         "protocolProfileBehavior": {
+                              "disableBodyPruning": true
+                         },
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/users/refresh-token",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "refresh-token"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Access token is refreshed successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.accessToken).to.be.a('string').and.not.empty;",
+                                             "    pm.expect(responseBody.data.refreshToken).to.be.a('string').and.not.empty;",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Get Watch History",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/users/history",
+                                   "host": ["{{server}}"],
+                                   "path": ["users", "history"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User watch history is fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Videos",
+               "item": [
+                    {
+                         "name": "Publish Video",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "title",
+                                             "value": "New Test Video no 2",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "description",
+                                             "value": "This is the New Test Video no 2 description.",
+                                             "type": "text"
+                                        },
+                                        {
+                                             "key": "videoFile",
+                                             "type": "file"
+                                        },
+                                        {
+                                             "key": "thumbnail",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos",
+                                   "host": ["{{server}}"],
+                                   "path": ["videos", ""]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is uploaded successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data.title).to.eql('New Test Video no 2');",
+                                             "    pm.expect(responseBody.data).to.have.property('videoFile');",
+                                             "    pm.expect(responseBody.data).to.have.property('thumbnail');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Toggle Video Publication Status",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "title",
+                                             "value": "Video no 1",
+                                             "type": "text",
+                                             "uuid": "523ab97c-4bc5-4b6a-ac67-b78d5cb6d0b7"
+                                        },
+                                        {
+                                             "key": "description",
+                                             "value": "This is the video no 1 description.",
+                                             "type": "text",
+                                             "uuid": "6347218d-3cc3-4e21-abc1-60a8a8b6633e"
+                                        },
+                                        {
+                                             "key": "videoFile",
+                                             "type": "file"
+                                        },
+                                        {
+                                             "key": "thumbnail",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos/toggle/publish/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "videos",
+                                        "toggle",
+                                        "publish",
+                                        "{{videoId}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video publish status is toggled successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Delete Video",
+                         "request": {
+                              "method": "DELETE",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": []
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["videos", "{{videoId}}"],
+                                   "query": [
+                                        {
+                                             "key": "",
+                                             "value": null,
+                                             "type": "text",
+                                             "disabled": true
+                                        }
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is deleted successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Get Video by ID",
+                         "protocolProfileBehavior": {
+                              "disableBodyPruning": true
+                         },
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": []
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["videos", "{{videoId}}"],
+                                   "query": [
+                                        {
+                                             "key": "",
+                                             "value": null,
+                                             "type": "text",
+                                             "disabled": true
+                                        }
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id', '6a654cb21fb20d12426ac46b');",
+                                             "    pm.expect(responseBody.data).to.have.property('title');",
+                                             "    pm.expect(responseBody.data).to.have.property('videoFile');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Video Details",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "title",
+                                             "value": "Video no 1",
+                                             "type": "text",
+                                             "uuid": "008b49ba-b4ee-4f49-9597-fabd08a5d7a8"
+                                        },
+                                        {
+                                             "key": "description",
+                                             "value": "This is video no 1 description.",
+                                             "type": "text",
+                                             "uuid": "618f2cd5-83fb-406f-9b10-8975101b0af3"
+                                        },
+                                        {
+                                             "key": "thumbnail",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["videos", "{{videoId}}"],
+                                   "query": [
+                                        {
+                                             "key": "",
+                                             "value": null,
+                                             "type": "text",
+                                             "disabled": true
+                                        }
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id', '6a654cb21fb20d12426ac46b');",
+                                             "    pm.expect(responseBody.data.title).to.eql('Video no 1');",
+                                             "    pm.expect(responseBody.data.description).to.eql('This is video no 1 description.');",
+                                             "    pm.expect(responseBody.data.thumbnail).to.be.a('string').and.not.empty;",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List Videos",
+                         "protocolProfileBehavior": {
+                              "disableBodyPruning": true
+                         },
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "body": {
+                                   "mode": "formdata",
+                                   "formdata": [
+                                        {
+                                             "key": "title",
+                                             "value": "Video no 1",
+                                             "type": "text",
+                                             "uuid": "523ab97c-4bc5-4b6a-ac67-b78d5cb6d0b7"
+                                        },
+                                        {
+                                             "key": "description",
+                                             "value": "This is the video no 1 description.",
+                                             "type": "text",
+                                             "uuid": "6347218d-3cc3-4e21-abc1-60a8a8b6633e"
+                                        },
+                                        {
+                                             "key": "videoFile",
+                                             "type": "file"
+                                        },
+                                        {
+                                             "key": "thumbnail",
+                                             "type": "file"
+                                        }
+                                   ]
+                              },
+                              "url": {
+                                   "raw": "{{server}}/videos",
+                                   "host": ["{{server}}"],
+                                   "path": ["videos"],
+                                   "query": [
+                                        {
+                                             "key": "page",
+                                             "value": "2",
+                                             "disabled": true
+                                        },
+                                        {
+                                             "key": "limit",
+                                             "value": "5",
+                                             "disabled": true
+                                        },
+                                        {
+                                             "key": "query",
+                                             "value": "",
+                                             "disabled": true
+                                        },
+                                        {
+                                             "key": "sortBy",
+                                             "value": "name",
+                                             "disabled": true
+                                        },
+                                        {
+                                             "key": "sortType",
+                                             "value": "desc",
+                                             "disabled": true
+                                        }
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Videos are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Playlists",
+               "item": [
+                    {
+                         "name": "Create Playlist",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"name\": \"New Test Playlist no 2\",\r\n    \"description\": \"This is the description of the New Test Playlist no 2.\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/playlist",
+                                   "host": ["{{server}}"],
+                                   "path": ["playlist"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Playlist is created successfully', function () {",
+                                             "    pm.response.to.have.status(201);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.have.property('_id');",
+                                             "    pm.expect(responseBody.message.name).to.eql('New Test Playlist no 2');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List User Playlists",
+                         "protocolProfileBehavior": {
+                              "disableBodyPruning": true
+                         },
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": ""
+                              },
+                              "url": {
+                                   "raw": "{{server}}/playlist/user/{{sampleUserId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "playlist",
+                                        "user",
+                                        "{{sampleUserId}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User playlists are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Get Playlist by ID",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/playlist/{{playlistId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["playlist", "{{playlistId}}"]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Playlist is fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.have.property('_id', '6ae8a427ace500030d0ae016');",
+                                             "    pm.expect(responseBody.message).to.have.property('name');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Add Video to Playlist",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/playlist/add/{{playlistVideoId}}/{{playlistId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "playlist",
+                                        "add",
+                                        "{{playlistVideoId}}",
+                                        "{{playlistId}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is added to the playlist successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.have.property('_id', '6ae8a427ace500030d0ae016');",
+                                             "    pm.expect(responseBody.message.video).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Remove Video from Playlist",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/playlist/remove/{{playlistVideoId}}/{{playlistId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "playlist",
+                                        "remove",
+                                        "{{playlistVideoId}}",
+                                        "{{playlistId}}",
+                                        ""
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video is removed from the playlist successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.have.property('_id', '6ae8a427ace500030d0ae016');",
+                                             "    pm.expect(responseBody.message.video).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Delete Playlist",
+                         "request": {
+                              "method": "DELETE",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/playlist/{{editablePlaylistId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "playlist",
+                                        "{{editablePlaylistId}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Playlist is deleted successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.eql('Playlist deleted successfully.');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Playlist Details",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"name\": \"New Name of the Playlist\",\r\n    \"description\": \"This is the new description of the new name playlist\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/playlist/{{editablePlaylistId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "playlist",
+                                        "{{editablePlaylistId}}"
+                                   ]
+                              }
+                         },
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Playlist is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.have.property('_id', '6ae8a8c0129df23f0b4228f8');",
+                                             "    pm.expect(responseBody.message.name).to.eql('New Name of the Playlist');",
+                                             "    pm.expect(responseBody.message.description).to.eql('This is the new description of the new name playlist');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Health Check",
+               "item": [
+                    {
+                         "name": "Check API Health",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/healthcheck",
+                                   "host": ["{{server}}"],
+                                   "path": ["healthcheck"]
+                              }
+                         },
+                         "description": "Check that the API is responding. This endpoint does not require authentication.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Health check returns OK', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.eql('Health check successful.');",
+                                             "    pm.expect(responseBody.data.status).to.eql('OK');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Tweets",
+               "description": "All tweet requests require authentication. Run the existing user/login request first. Add tweet stores the new tweet ID for Update and Delete.",
+               "item": [
+                    {
+                         "name": "Create Tweet",
+                         "request": {
+                              "method": "POST",
+                              "header": [
+                                   {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                   }
+                              ],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"content\": \"A test tweet from Postman.\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/tweets",
+                                   "host": ["{{server}}"],
+                                   "path": ["tweets"]
+                              }
+                         },
+                         "description": "Create a tweet for the authenticated user. On success, the test script stores its ID in the tweetId collection variable.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Tweet is created successfully', function () {",
+                                             "    pm.response.to.have.status(201);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data.content).to.eql('A test tweet from Postman.');",
+                                             "    pm.collectionVariables.set('tweetId', responseBody.data._id);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List User Tweets",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/tweets/user/{{sampleUserId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "tweets",
+                                        "user",
+                                        "{{sampleUserId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Get tweets belonging to the example user ID also used in the Playlist folder.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('User tweets are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Tweet",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [
+                                   {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                   }
+                              ],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"content\": \"Updated test tweet from Postman.\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/tweets/{{tweetId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["tweets", "{{tweetId}}"]
+                              }
+                         },
+                         "description": "Run createTweet first. Only the tweet owner can update it.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Tweet is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data._id).to.eql(pm.collectionVariables.get('tweetId'));",
+                                             "    pm.expect(responseBody.data.content).to.eql('Updated test tweet from Postman.');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Delete Tweet",
+                         "request": {
+                              "method": "DELETE",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/tweets/{{tweetId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["tweets", "{{tweetId}}"]
+                              }
+                         },
+                         "description": "Run createTweet first. Only the tweet owner can delete it.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Tweet is deleted successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.eql('Tweet deleted successfully.');",
+                                             "    pm.collectionVariables.unset('tweetId');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Comments",
+               "description": "All requests require authentication. Run the existing user/login request first so Postman can send the accessToken cookie. The video ID below matches the example video ID used in the Video folder. The Add comment test stores the newly created commentId for the Update and Delete requests.",
+               "item": [
+                    {
+                         "name": "List Video Comments",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/comments/{{videoId}}?page={{page}}&limit={{limit}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["comments", "{{videoId}}"],
+                                   "query": [
+                                        {
+                                             "key": "page",
+                                             "value": "1",
+                                             "description": "Page number (positive integer)."
+                                        },
+                                        {
+                                             "key": "limit",
+                                             "value": "10",
+                                             "description": "Number of comments per page (positive integer)."
+                                        }
+                                   ]
+                              }
+                         },
+                         "description": "Get paginated comments for the example video ID used in the Video folder. Requires an authenticated user.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Comments are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.docs).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Add Comment to Video",
+                         "request": {
+                              "method": "POST",
+                              "header": [
+                                   {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                   }
+                              ],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"content\": \"A test comment from Postman.\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/comments/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["comments", "{{videoId}}"]
+                              }
+                         },
+                         "description": "Create a comment on the example video ID used in the Video folder. On success, the test script stores the returned comment ID in the collection variable commentId.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Comment is created successfully', function () {",
+                                             "    pm.response.to.have.status(201);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.have.property('_id');",
+                                             "    pm.expect(responseBody.data.content).to.eql('A test comment from Postman.');",
+                                             "    pm.collectionVariables.set('commentId', responseBody.data._id);",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Update Comment",
+                         "request": {
+                              "method": "PATCH",
+                              "header": [
+                                   {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                   }
+                              ],
+                              "body": {
+                                   "mode": "raw",
+                                   "raw": "{\r\n    \"content\": \"Updated test comment from Postman.\"\r\n}",
+                                   "options": {
+                                        "raw": {
+                                             "language": "json"
+                                        }
+                                   }
+                              },
+                              "url": {
+                                   "raw": "{{server}}/comments/c/{{commentId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["comments", "c", "{{commentId}}"]
+                              }
+                         },
+                         "description": "Update the comment referenced by commentId. Run Add comment first; only the comment owner can update it.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Comment is updated successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data._id).to.eql(pm.collectionVariables.get('commentId'));",
+                                             "    pm.expect(responseBody.data.content).to.eql('Updated test comment from Postman.');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Delete Comment",
+                         "request": {
+                              "method": "DELETE",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/comments/c/{{commentId}}",
+                                   "host": ["{{server}}"],
+                                   "path": ["comments", "c", "{{commentId}}"]
+                              }
+                         },
+                         "description": "Delete the comment referenced by commentId. Run Add comment first; only the comment owner can delete it.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Comment is deleted successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.message).to.eql('Comment deleted successfully.');",
+                                             "    pm.collectionVariables.unset('commentId');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Subscriptions",
+               "description": "All requests require authentication. The sample user ID is used for subscriber and subscribed-channel lookups.",
+               "item": [
+                    {
+                         "name": "List Channel Subscribers",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/subscriptions/c/{{sampleUserId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "subscriptions",
+                                        "c",
+                                        "{{sampleUserId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Get the subscribers of the example channel.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Channel subscribers are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Toggle Channel Subscription",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/subscriptions/c/{{sampleUserId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "subscriptions",
+                                        "c",
+                                        "{{sampleUserId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Toggle the authenticated user's subscription to the example channel. Each call switches between subscribed and unsubscribed.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Subscription is toggled successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.isSubscribed).to.be.a('boolean');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List Subscribed Channels",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/subscriptions/u/{{sampleUserId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "subscriptions",
+                                        "u",
+                                        "{{sampleUserId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Get the channels followed by the example user.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Subscribed channels are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Likes",
+               "description": "All requests require authentication. Create the example comment and tweet in their respective folders before toggling their likes.",
+               "item": [
+                    {
+                         "name": "Toggle Video Like",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/likes/toggle/v/{{videoId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "likes",
+                                        "toggle",
+                                        "v",
+                                        "{{videoId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Toggle the authenticated user's like on the example video.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Video like is toggled successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.isLiked).to.be.a('boolean');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Toggle Comment Like",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/likes/toggle/c/{{commentId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "likes",
+                                        "toggle",
+                                        "c",
+                                        "{{commentId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Run Add comment first to populate commentId, then toggle its like.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Comment like is toggled successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.isLiked).to.be.a('boolean');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "Toggle Tweet Like",
+                         "request": {
+                              "method": "POST",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/likes/toggle/t/{{tweetId}}",
+                                   "host": ["{{server}}"],
+                                   "path": [
+                                        "likes",
+                                        "toggle",
+                                        "t",
+                                        "{{tweetId}}"
+                                   ]
+                              }
+                         },
+                         "description": "Run Create tweet first to populate tweetId, then toggle its like.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Tweet like is toggled successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.isLiked).to.be.a('boolean');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List Liked Videos",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/likes/videos",
+                                   "host": ["{{server}}"],
+                                   "path": ["likes", "videos"]
+                              }
+                         },
+                         "description": "Get the videos liked by the authenticated user.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Liked videos are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          },
+          {
+               "name": "Channel Dashboard",
+               "description": "Dashboard endpoints require authentication and return statistics and videos for the logged-in channel.",
+               "item": [
+                    {
+                         "name": "Get Channel Statistics",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/dashboard/stats",
+                                   "host": ["{{server}}"],
+                                   "path": ["dashboard", "stats"]
+                              }
+                         },
+                         "description": "Get total views, subscribers, uploaded videos, and likes on the authenticated channel's videos.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Channel stats are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data.totalViews).to.be.a('number');",
+                                             "    pm.expect(responseBody.data.totalSubscribers).to.be.a('number');",
+                                             "    pm.expect(responseBody.data.totalVideos).to.be.a('number');",
+                                             "    pm.expect(responseBody.data.totalLikes).to.be.a('number');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    },
+                    {
+                         "name": "List Channel Videos",
+                         "request": {
+                              "method": "GET",
+                              "header": [],
+                              "url": {
+                                   "raw": "{{server}}/dashboard/videos",
+                                   "host": ["{{server}}"],
+                                   "path": ["dashboard", "videos"]
+                              }
+                         },
+                         "description": "Get videos uploaded by the authenticated channel, newest first.",
+                         "event": [
+                              {
+                                   "listen": "test",
+                                   "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                             "pm.test('Channel videos are fetched successfully', function () {",
+                                             "    pm.response.to.have.status(200);",
+                                             "    const responseBody = pm.response.json();",
+                                             "    pm.expect(responseBody.success).to.eql(true);",
+                                             "    pm.expect(responseBody.data).to.be.an('array');",
+                                             "});"
+                                        ]
+                                   }
+                              }
+                         ],
+                         "response": []
+                    }
+               ]
+          }
+     ],
+     "variable": [
+          {
+               "key": "commentId",
+               "value": "",
+               "description": "Automatically set by the Add comment test script for update and delete requests."
+          },
+          {
+               "key": "tweetId",
+               "value": "",
+               "description": "Automatically set by the Create tweet test script for update and delete requests."
+          },
+          {
+               "key": "server",
+               "value": "http://localhost:3000/api/v1",
+               "description": "API base URL, including /api/v1. Change this to a server reachable by the person running the collection."
+          },
+          {
+               "key": "sampleUserId",
+               "value": "6a56ce90613db3bfebc4d792",
+               "description": "Replace with a valid user ID from the target API database."
+          },
+          {
+               "key": "channelUsername",
+               "value": "umeriqbal",
+               "description": "Replace with a username that exists in the target API database."
+          },
+          {
+               "key": "videoId",
+               "value": "6a654cb21fb20d12426ac46b",
+               "description": "Replace with a valid video ID from the target API database."
+          },
+          {
+               "key": "playlistId",
+               "value": "6ae8a427ace500030d0ae016",
+               "description": "Replace with a valid playlist ID from the target API database."
+          },
+          {
+               "key": "playlistVideoId",
+               "value": "6ae8a566c286b7225ed92a36",
+               "description": "Replace with a valid video ID that can be added to or removed from the sample playlist."
+          },
+          {
+               "key": "editablePlaylistId",
+               "value": "6ae8a8c0129df23f0b4228f8",
+               "description": "Replace with a valid playlist ID owned by the authenticated test user."
+          },
+          {
+               "key": "page",
+               "value": "1",
+               "description": "Comment list page number."
+          },
+          {
+               "key": "limit",
+               "value": "10",
+               "description": "Maximum comments per page."
+          },
+          {
+               "key": "testFullname",
+               "value": "Demo User",
+               "description": "Example name for registration and account updates."
+          },
+          {
+               "key": "testUsername",
+               "value": "demo_user",
+               "description": "Example username for the test account. Change it if it already exists."
+          },
+          {
+               "key": "testEmail",
+               "value": "demo.user@example.com",
+               "description": "Example email for the test account. Use an inbox/account you control if required."
+          },
+          {
+               "key": "testPassword",
+               "value": "ChangeMe123!",
+               "description": "Example password for the test account. Replace it before sharing or using real accounts."
+          },
+          {
+               "key": "newPassword",
+               "value": "ChangeMe456!",
+               "description": "Example new password used by the Change Password request."
+          }
+     ]
+}
